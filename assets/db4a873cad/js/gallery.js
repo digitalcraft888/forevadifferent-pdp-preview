@@ -11,15 +11,10 @@ if (track && items.length) {
   }), { root: track, threshold: [0.6] });
   items.forEach((it) => io.observe(it));
   track.addEventListener('keydown', (e) => {
+    if (innerWidth >= 990) return;
     const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
     track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' }); e.preventDefault();
   });
-  const go = (d) => track.scrollBy({ left: d * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-  const prev = $('[data-gal-prev]'), next = $('[data-gal-next]');
-  prev?.addEventListener('click', () => go(-1)); next?.addEventListener('click', () => go(1));
-  dots.forEach((d, i) => d.addEventListener('click', () => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' })));
-  const edge = () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (prev) prev.disabled = i <= 0; if (next) next.disabled = i >= items.length - 1; };
-  track.addEventListener('scroll', edge, { passive: true }); edge();
   const lb = $('[data-lightbox]');
   if (lb) {
     items.forEach((it) => it.addEventListener('click', () => {
