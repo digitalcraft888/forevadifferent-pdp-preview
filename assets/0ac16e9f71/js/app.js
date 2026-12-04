@@ -5,6 +5,7 @@ import './gallery.js';
 import './sizeguide.js';
 import './bundle.js';
 import './sections.js';
+import './pin.js';
 import { track, t, data } from './util.js';
 
 buybox.init();
