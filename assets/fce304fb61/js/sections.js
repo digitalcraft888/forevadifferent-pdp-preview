@@ -50,3 +50,15 @@ if (rv) {
   more.addEventListener('click', () => { shown += PAGE; draw(); });
   draw();
 }
+
+// feature hotspots: pins on the photo <-> list items
+const hot = $('[data-hot]');
+if (hot) {
+  const pins = $$('.fd-pin', hot), its = $$('.fd-hot__it', hot);
+  const set = (n) => {
+    pins.forEach((p) => p.classList.toggle('is-on', p.dataset.pin === n));
+    its.forEach((i) => { const on = i.dataset.feat === n; i.classList.toggle('is-on', on); $('.fd-hot__btn', i).setAttribute('aria-expanded', on); });
+  };
+  pins.forEach((p) => { p.addEventListener('click', () => set(p.dataset.pin)); p.addEventListener('mouseenter', () => set(p.dataset.pin)); });
+  its.forEach((i) => { const b = $('.fd-hot__btn', i); b.addEventListener('click', () => set(i.dataset.feat)); b.addEventListener('mouseenter', () => set(i.dataset.feat)); });
+}
