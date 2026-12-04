@@ -80,3 +80,9 @@ Direction changed to "implement it custom, but properly". Design, copy, research
 - **Cart and AOV:** real cart (stock-clamped), bundle discount, free-shipping meter, drawer; checkout via Shopify cart permalink once domain and variant IDs are filled in.
 - **SEO:** Product schema with one Offer per size (availability from stock), shipping and 14-day return details, Breadcrumb, FAQ, Organization, hreflang sitemap. No review rating markup until real reviews exist.
 - **Still to confirm with the client:** same list as section 9, plus the Shopify domain and variant IDs, and whether the page ships as a headless storefront or is ported into the theme later.
+
+## 11. Footer and trust/CRO review pass
+- **Footer:** newsletter band first (email capture for non-buyers), then about/shop/support/help columns, payment logos with three promise points, brand wordmark, and a legal bar (privacy, terms, returns, cookies, language switch, back to top). The signup never claims success without a backend.
+- **Page order changed:** details → fit guide → **reviews** → specs → how ordering works → story → FAQ → related. Social proof now comes right after the size decision, before secondary information.
+- **Trust near the decision:** payment logos, delivery date with cut-off, return terms (incl. the €6,95 fee), a "unsure about your size? mail or chat" line under the buy box, and a sticky bar that gets out of the way at the footer.
+- **Honest gaps (cannot be faked):** KvK/VAT number and contact e-mail, a trust mark (Thuiswinkel Waarborg) once certified, real verified reviews, real policy pages. The validator warns until the legal fields are filled.

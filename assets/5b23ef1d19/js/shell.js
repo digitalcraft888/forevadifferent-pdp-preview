@@ -1,5 +1,5 @@
 // Header: cart button + count, mobile menu, hide-on-scroll-down, announcement rotation.
-import { $, $$, config } from './util.js';
+import { $, $$, t, lang, config, track } from './util.js';
 import { cart } from './cart.js';
 import { openDrawer } from './drawer.js';
 
@@ -20,3 +20,18 @@ if (ann) {
   const msgs = JSON.parse(ann.dataset.ann); let i = 0;
   if (msgs.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { i = (i + 1) % msgs.length; ann.textContent = msgs[i]; }, 5000);
 }
+
+// Newsletter: posts to config.newsletterEndpoint when set; otherwise validates only and says so (no false "subscribed").
+const news = $('[data-news]');
+if (news) news.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('[data-news-msg]', news), email = news.email.value.trim();
+  msg.classList.remove('is-error');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.classList.add('is-error'); msg.textContent = t.footer.club_err; news.email.focus(); return; }
+  if (!config.newsletterEndpoint) { msg.textContent = t.footer.club_demo; return; }
+  try {
+    const r = await fetch(config.newsletterEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email, lang }) });
+    if (!r.ok) throw new Error(r.status);
+    msg.textContent = t.footer.club_ok; news.reset(); track('generate_lead', { method: 'footer_newsletter' });
+  } catch { msg.classList.add('is-error'); msg.textContent = t.footer.club_err; }
+});

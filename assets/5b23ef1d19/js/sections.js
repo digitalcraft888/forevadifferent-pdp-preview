@@ -5,7 +5,10 @@ import { state, requireSize } from './buybox.js';
 // sticky add-to-cart bar (mobile)
 const bar = $('[data-sticky]'), atc = $('[data-atc]');
 if (bar && atc) {
-  new IntersectionObserver(([e]) => bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(atc);
+  let past = false, atFooter = false;
+  const sync = () => bar.classList.toggle('is-on', past && !atFooter);
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; past = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(atc);
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; atFooter = e.isIntersecting; sync(); }).observe($('.fd-foot'));
   document.addEventListener('fd:selection', (e) => {
     $('[data-sticky-label]', bar).textContent = e.detail.size ? t.product.sticky_cta : t.product.sticky_pick;
     $('[data-sticky-price]', bar).textContent = money(e.detail.price);
