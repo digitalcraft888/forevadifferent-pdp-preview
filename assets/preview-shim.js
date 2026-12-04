@@ -52,3 +52,5 @@
   var a=0,el=document.getElementById('pv-ann');setInterval(function(){a=(a+1)%L.ann.length;el.textContent=L.ann[a]},4000);
   count();
 })();
+// mimic Dawn's "sticky on scroll up" header
+(function(){var y=scrollY,h=document.querySelector('.pv-head');addEventListener('scroll',function(){var n=scrollY;h.classList.toggle('is-hidden',n>y&&n>300);y=n},{passive:true})})();

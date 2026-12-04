@@ -37,3 +37,4 @@ html{scroll-behavior:smooth}body{margin:0;font-family:'Helvetica Neue',Arial,san
 .pv-sum{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}.pv-sum.t{font:800 18px 'Archivo';padding-top:10px}
 .pv-checkout{display:block;text-align:center;background:#0b0b0c;color:#fff;text-decoration:none;font:800 13px/58px 'Archivo';letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
 .hidden{display:none!important}
+.pv-head{transition:transform .25s}.pv-head.is-hidden{transform:translateY(-100%)}
