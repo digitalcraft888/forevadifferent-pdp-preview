@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://digitalcraft888.github.io/forevadifferent-pdp-preview/sitemap.xml

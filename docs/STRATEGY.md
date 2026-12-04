@@ -1,7 +1,7 @@
 # ForevaDifferent – Product page redesign: thinking, research and decisions
 
 Live preview (NL default, EN at `/en/`): https://digitalcraft888.github.io/forevadifferent-pdp-preview/
-Theme: delivered separately in the private repo `forevadifferent-theme` (client's exported theme + the new product page).
+Delivery: custom standalone build in `site/` (see `site/README.md`). The earlier Shopify-theme version is kept in the private repo (`theme/`).
 
 ## 1. What I found in the current page
 The existing product template was a standard Dawn `main-product` with six pasted custom-liquid blocks (reviews badge, value row, trust box, hardcoded **English** shipping/returns text). Problems:
@@ -64,7 +64,7 @@ Expected effect to measure: AOV, add-to-cart rate, bundle attach rate, return ra
 - **Mechanism:** Shopify's native localization form. The header toggle (`snippets/fd-language-toggle.liquid`) posts `language_code`; Shopify switches the whole storefront, URLs (`/en/…`) and hreflang. No JS, no page hacks.
 - **Strings:** every PDP, announcement, footer and cart-related label is a locale key `fd.*` in `locales/nl.json` and `locales/en.default.json`. Dutch is what shoppers see by default when the store's primary language is Dutch.
 - **Editor content:** announcement and footer fall back to the locale strings when the editor fields are empty (I cleared them), so they translate too.
-- **Shopify-managed content** (product title/description, menus, collection names, policies) is translated in *Translate & Adapt*; a ready-made `translations_en.csv` is in the private theme repo.
+- **Shopify-managed content** (product title/description, menus, collection names, policies) is translated in *Translate & Adapt*; `data/translations_en.csv` has the product translation ready.
 - Preview proves it: click NL / EN in the header at the preview link; the cart persists across languages.
 
 ## 8. SEO
@@ -72,3 +72,11 @@ Dutch H1 with the keyword phrase (layered longsleeve), meta title/description fa
 
 ## 9. To confirm with the client (placeholders I could not know)
 Price (€69,95), fabric/GSM and care wording, size measurements, stock numbers, delivery promise and cut-off (policy says 1–3 working days; old page said next day), Trustpilot URL and the "1.000+" claim, bundle discount, Klarna availability, the beanie/tote products (illustrated placeholders, not real photos).
+
+## 10. Implementation update: custom build instead of a theme
+Direction changed to "implement it custom, but properly". Design, copy, research and CRO decisions above are unchanged; only the delivery format moved from Liquid sections to a standalone site.
+- **Why this is more than a restyle:** single source of truth (`product.json` + two i18n files) renders both languages, so NL and EN cannot drift. `validate.py` blocks a release if keys, placeholders, ids, links, images, hreflang or JSON-LD are broken.
+- **Performance:** ~34 KB CSS, ~23 KB JS, no framework, AVIF/WebP/JPEG responsive images with fixed dimensions, preloaded LCP image and font, hashed asset folder for long-term caching.
+- **Cart and AOV:** real cart (stock-clamped), bundle discount, free-shipping meter, drawer; checkout via Shopify cart permalink once domain and variant IDs are filled in.
+- **SEO:** Product schema with one Offer per size (availability from stock), shipping and 14-day return details, Breadcrumb, FAQ, Organization, hreflang sitemap. No review rating markup until real reviews exist.
+- **Still to confirm with the client:** same list as section 9, plus the Shopify domain and variant IDs, and whether the page ships as a headless storefront or is ported into the theme later.
